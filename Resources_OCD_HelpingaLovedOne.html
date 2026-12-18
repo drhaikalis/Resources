@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Helping a Loved One with OCD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Karla:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FBF8F2;
+    --paper-edge:#F1EADF;
+    --ink:#2C2A25;
+    --ink-soft:#5B564C;
+    --sage:#2F5D4E;
+    --sage-tint:#E4EEE8;
+    --sage-tint-2:#D3E4DB;
+    --gold:#C8871A;
+    --gold-tint:#FBEFD7;
+    --berry:#A5405F;
+    --berry-tint:#F5E3E9;
+    --line:#E7E0D3;
+    --shadow: 0 6px 18px rgba(44,42,37,0.07), 0 1px 3px rgba(44,42,37,0.06);
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(circle at 8% 4%, #F3ECDD 0%, transparent 45%),
+      radial-gradient(circle at 95% 12%, #E9F0EA 0%, transparent 40%),
+      var(--paper);
+    color:var(--ink);
+    font-family:'Karla', sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    padding: 28px 16px 60px;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+  }
+
+  .wrap{max-width:920px;margin:0 auto;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    text-align:center;
+    padding: 18px 14px 30px;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-weight:800;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    font-size:12px;
+    color:var(--sage);
+    background:var(--sage-tint);
+    padding:6px 14px;
+    border-radius:99px;
+    margin-bottom:18px;
+  }
+  .hero h1{
+    font-family:'Fraunces', serif;
+    font-optical-sizing:auto;
+    font-weight:600;
+    font-size:clamp(30px, 6vw, 48px);
+    line-height:1.15;
+    margin:0;
+    color:var(--ink);
+    letter-spacing:-0.01em;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--sage);
+  }
+
+  /* ---------- SECTION LABELS ---------- */
+  .section{margin-top:52px;}
+  .section-head{
+    margin-bottom:18px;
+    padding-bottom:10px;
+    border-bottom:2px solid var(--line);
+  }
+  .section-head h2{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:clamp(20px,3.4vw,26px);
+    margin:0;
+  }
+  .section-sub{
+    margin:-6px 0 22px;
+    color:var(--ink-soft);
+    font-size:15px;
+  }
+
+  /* ---------- FOUNDATION CARDS ---------- */
+  .intro-grid{
+    display:grid;
+    grid-template-columns:3fr 2fr;
+    gap:16px;
+  }
+  @media (max-width:720px){ .intro-grid{grid-template-columns:1fr;} }
+  .intro-card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:16px;
+    box-shadow:var(--shadow);
+    padding:22px 22px 20px;
+    position:relative;
+    overflow:hidden;
+  }
+  .intro-card .stripe{position:absolute;top:0;left:0;right:0;height:6px;background:var(--sage);}
+  .intro-card.gold .stripe{background:var(--gold);}
+  .intro-card h3{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:19px;
+    margin:6px 0 8px;
+  }
+  .intro-card p{margin:0;font-size:15px;color:var(--ink-soft);}
+
+  /* ---------- ACCOMMODATION CARDS ---------- */
+  .rules{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:14px;
+  }
+  @media (max-width:760px){ .rules{grid-template-columns:1fr;} }
+  .rule-card{
+    background:var(--berry-tint);
+    border:1px solid #EAD0D8;
+    border-radius:16px;
+    padding:18px;
+    display:flex;
+    gap:12px;
+    align-items:flex-start;
+  }
+  .rule-card .icon{color:var(--berry); flex-shrink:0; margin-top:2px;}
+  .rule-card p{margin:0;font-size:14.5px;color:var(--ink);}
+
+  .callout{
+    margin-top:16px;
+    background:var(--sage-tint);
+    border-left:4px solid var(--sage);
+    border-radius:12px;
+    padding:14px 18px;
+    font-size:15px;
+    color:var(--ink);
+  }
+
+  /* ---------- STEPS ---------- */
+  .steps{
+    list-style:none;
+    margin:0;padding:0;
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:14px;
+    counter-reset:step;
+  }
+  @media (max-width:620px){ .steps{grid-template-columns:1fr;} }
+  .steps li{
+    counter-increment:step;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:16px;
+    box-shadow:var(--shadow);
+    padding:18px 18px 18px 64px;
+    position:relative;
+    font-size:15px;
+  }
+  .steps li::before{
+    content:counter(step);
+    position:absolute;
+    left:18px; top:16px;
+    width:32px;height:32px;
+    border-radius:50%;
+    background:var(--sage);
+    color:#fff;
+    font-family:'Fraunces',serif;
+    font-weight:700;
+    font-size:16px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .fill{
+    display:inline-block;
+    font-weight:700;
+    color:var(--sage);
+    border-bottom:2px dashed var(--sage-tint-2);
+    padding:0 2px;
+  }
+
+  /* ---------- FLIP CARDS (what to say) ---------- */
+  .flip-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:16px;
+  }
+  @media (max-width:620px){ .flip-grid{grid-template-columns:1fr;} }
+  .flip-card{
+    perspective:1200px;
+    height:230px;
+    cursor:pointer;
+  }
+  .flip-card:focus-visible .flip-inner{outline:2px solid var(--sage);outline-offset:3px;border-radius:16px;}
+  .flip-inner{
+    position:relative;
+    width:100%;height:100%;
+    transition:transform 0.55s cubic-bezier(.4,.2,.2,1);
+    transform-style:preserve-3d;
+  }
+  .flip-card.flipped .flip-inner{transform:rotateY(180deg);}
+  .flip-face{
+    position:absolute;inset:0;
+    -webkit-backface-visibility:hidden;
+    backface-visibility:hidden;
+    border-radius:16px;
+    padding:20px;
+    box-shadow:var(--shadow);
+    display:flex;flex-direction:column;
+    overflow-y:auto;
+  }
+  .flip-front{
+    background:#fff;
+    border:1px solid var(--line);
+    justify-content:space-between;
+  }
+  .flip-front .num{
+    font-family:'Fraunces',serif;
+    font-weight:700;
+    font-size:30px;
+    line-height:1;
+    color:var(--sage);
+  }
+  .flip-front .solo-label{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:20px;
+    color:var(--ink);
+  }
+  .flip-front .tap-hint{
+    align-self:flex-end;
+    font-size:10.5px;
+    color:#B7AE9C;
+    font-weight:700;
+  }
+  .flip-back{
+    background:var(--sage);
+    color:#fff;
+    transform:rotateY(180deg);
+    justify-content:center;
+  }
+  .flip-back.tone-berry{background:var(--berry);}
+  .flip-back .quote{
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-size:18px;
+    line-height:1.4;
+    margin:0;
+  }
+  .flip-back .extra{
+    margin:14px 0 0;
+    padding-top:12px;
+    border-top:1px solid rgba(255,255,255,0.3);
+    font-size:14px;
+    color:rgba(255,255,255,0.92);
+  }
+
+  /* ---------- COACH LIST ---------- */
+  .activity-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:14px;
+  }
+  @media (max-width:620px){ .activity-grid{grid-template-columns:1fr;} }
+  .activity-card{
+    background:var(--gold-tint);
+    border:1px solid #F0DFB6;
+    border-radius:16px;
+    padding:16px 18px;
+    display:flex;
+    gap:12px;
+    align-items:flex-start;
+  }
+  .activity-card .icon{color:var(--gold);flex-shrink:0;margin-top:1px;}
+  .activity-card p{margin:0;font-size:14.5px;color:var(--ink);}
+  .activity-card:last-child:nth-child(odd){grid-column:1 / -1;}
+
+  /* ---------- SAFETY ---------- */
+  .safety a{color:var(--berry);font-weight:800;text-decoration:none;}
+  .safety a:hover{text-decoration:underline;}
+
+  /* ---------- FOOTER BANNER ---------- */
+  .banner{
+    margin-top:56px;
+    background:var(--sage);
+    color:#fff;
+    border-radius:20px;
+    padding:28px 26px;
+    text-align:center;
+  }
+  .banner h3{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:22px;
+    margin:0 0 10px;
+  }
+  .banner p{
+    margin:0 auto;
+    max-width:640px;
+    font-size:15px;
+    color:#DDEBE3;
+  }
+  .banner strong{color:#fff;}
+  .banner a{color:#fff;font-weight:700;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="eyebrow">A One-Page Guide for Family and Friends</div>
+    <h1>Helping a Loved One <em>with OCD</em></h1>
+  </div>
+
+  <!-- FOUNDATIONS -->
+  <div class="section">
+    <div class="intro-grid">
+      <div class="intro-card">
+        <div class="stripe"></div>
+        <h3>OCD is a brain condition, not a choice.</h3>
+        <p>Brain circuits that signal "something is wrong" are overactive, so upsetting thoughts (obsessions) feel urgent and dangerous. Rituals, avoidance, and reassurance bring brief relief, which feeds the OCD cycle by teaching the brain to demand more. Resisting is a skill learned with practice, not a matter of willpower or character. OCD is the problem, not the person with OCD, and not the people who love them.</p>
+      </div>
+      <div class="intro-card gold">
+        <div class="stripe"></div>
+        <h3>Treatment works.</h3>
+        <p>In exposure and response prevention (ERP), a person faces fears step by step without doing rituals. Anxiety rises, then settles. Medication may be added. Setbacks are normal.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACCOMMODATION -->
+  <div class="section">
+    <div class="section-head">
+      <h2>What is "accommodation"?</h2>
+    </div>
+    <p class="section-sub">Anything you do that helps OCD feel calmer in the moment:</p>
+    <div class="rules">
+      <div class="rule-card">
+        <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5H20V16H9L5 19.5V16H4V5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10.2 9a1.9 1.9 0 113 1.6c-.7.4-1.2.9-1.2 1.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="12" cy="14" r=".8" fill="currentColor"/></svg></div>
+        <p>Answering reassurance questions, or joining, doing, or waiting for rituals</p>
+      </div>
+      <div class="rule-card">
+        <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.6"/><path d="M6 6L18 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+        <p>Helping avoid triggers, following OCD "rules," or changing family routines</p>
+      </div>
+      <div class="rule-card">
+        <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 12.5L7 10L12 11.5L16 9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 16.5L8 15L13 16.5L21 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 6H21V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <p>Taking over their tasks or supplying items that may make them feel better immediately (e.g., different food, soap, etc.)</p>
+      </div>
+    </div>
+    <div class="callout">
+      You have done these things out of love. Unfortunately, over time, they can keep OCD strong.
+    </div>
+  </div>
+
+  <!-- STEP BACK -->
+  <div class="section">
+    <div class="section-head">
+      <h2>How to step back: gradually and by plan</h2>
+    </div>
+    <ol class="steps">
+      <li>With the therapist, your loved one with OCD will list their accommodations (they will have you join this conversation when possible). Just pick one or two to start.</li>
+      <li>Agree on the plan ahead of time, when OCD symptoms are not spiking. (e.g., We agree that we will not answer questions about X, starting on <span class="fill">[insert day]</span>).</li>
+      <li>Reduce that accommodation when you realize it is happening. Aim for everyone in the home to respond the same way.</li>
+      <li>Expect OCD to push harder at first. This usually passes if you stay steady.</li>
+    </ol>
+  </div>
+
+  <!-- WHAT TO SAY -->
+  <div class="section">
+    <div class="section-head">
+      <h2>What to say</h2>
+    </div>
+    <p class="section-sub">(say it once, try to use a relaxed tone, then move on together to the next thing in your day)</p>
+    <div class="flip-grid">
+
+      <div class="flip-card" tabindex="0" role="button" aria-label="Flip card: Validate their emotional experience">
+        <div class="flip-inner">
+          <div class="flip-face flip-front">
+            <div class="num">1</div>
+            <div class="solo-label">Validate their emotional experience</div>
+            <div class="tap-hint">tap ↻</div>
+          </div>
+          <div class="flip-face flip-back">
+            <p class="quote">"I can see how hard this is. I know you can get through this feeling."</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card" tabindex="0" role="button" aria-label="Flip card: Resist the urge to give into OCD">
+        <div class="flip-inner">
+          <div class="flip-face flip-front">
+            <div class="num">2</div>
+            <div class="solo-label">Resist the urge to give into OCD</div>
+            <div class="tap-hint">tap ↻</div>
+          </div>
+          <div class="flip-face flip-back tone-berry">
+            <p class="quote">"I won't answer OCD, but I'm right here with you."</p>
+            <p class="extra">Do not debate whether the fear is realistic. (e.g., you have no reason to be worried).</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- COACH -->
+  <div class="section">
+    <div class="section-head">
+      <h2>Be a coach, not the OCD police</h2>
+    </div>
+    <div class="activity-grid">
+      <div class="activity-card">
+        <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M8 12.2L10.8 15L16 9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <p>Change what <em>you</em> do, as their loved one. Do not block, watch, count, or physically stop them from doing rituals.</p>
+      </div>
+      <div class="activity-card">
+        <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M8 12.2L10.8 15L16 9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <p>Give reminders <em>only</em> if your loved one asked for them, using your agreed cue: <span class="fill">[cue word]</span>.</p>
+      </div>
+      <div class="activity-card">
+        <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M8 12.2L10.8 15L16 9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <p>No criticism, sarcasm, threats, or hovering.</p>
+      </div>
+      <div class="activity-card">
+        <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M8 12.2L10.8 15L16 9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <p>Show them that you notice their effort. Praise any ritual that is resisted, delayed, or shortened. Feel connected through these small wins.</p>
+      </div>
+      <div class="activity-card">
+        <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M8 12.2L10.8 15L16 9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <p>Protect time together that has nothing to do with OCD.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SAFETY -->
+  <div class="section safety">
+    <div class="section-head">
+      <h2>Prioritize Safety</h2>
+    </div>
+    <div class="rules" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));">
+      <div class="rule-card">
+        <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3L19 6V11C19 16 16 19 12 21C8 19 5 16 5 11V6L12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+        <p>If anger rises in either of you, stay calm, step away (and communicate when you will return), and return later. Never get into a physical struggle.</p>
+      </div>
+      <div class="rule-card">
+        <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4H9L10.5 8.5L8.3 10C9.3 12.2 11.8 14.7 14 15.7L15.5 13.5L20 15V19C20 19.6 19.6 20 19 20C10.7 20 4 13.3 4 5C4 4.4 4.4 4 5 4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+        <p>For talk of suicide or self-harm, call or text <a href="tel:988">988</a>. In immediate danger, call <a href="tel:911">911</a>.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="banner">
+    <h3>Take care of yourself.</h3>
+    <p>It can be very hard to see the impact of OCD on your loved one and your life together. <strong>If you feel overwhelmed or have difficulty remaining calm and supportive when your loved one is experiencing OCD symptoms</strong>, you should find ways to take breaks, get your own support, or consider meeting with a therapist yourself. The International OCD Foundation (<a href="https://iocdf.org" target="_blank" rel="noopener">iocdf.org</a>) lists family resources and support groups.</p>
+  </div>
+
+</div>
+
+<script>
+  document.querySelectorAll('.flip-card').forEach(function(card){
+    function toggleFlip(){ card.classList.toggle('flipped'); }
+    card.addEventListener('click', toggleFlip);
+    card.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.key === ' '){
+        e.preventDefault();
+        toggleFlip();
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
